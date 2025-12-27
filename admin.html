@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ADMIN</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;font-family:Arial;background:#111;color:#fff;text-transform:uppercase}
+.panel{max-width:600px;margin:60px auto}
+input,button{width:100%;padding:12px;margin-top:10px}
+button{background:#fff;color:#000;border:none}
+.card{border:1px solid #333;padding:10px;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="panel" id="login">
+<h2>ADMIN LOGIN</h2>
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">LOGIN</button>
+</div>
+
+<div class="panel" id="dash" style="display:none">
+<h1>SHOPIFY STYLE ADMIN</h1>
+<p>Orders: <span id="orders"></span></p>
+<p>Revenue: $<span id="revenue"></span></p>
+
+<input id="name" placeholder="Name">
+<input id="price" placeholder="Price">
+<input id="sizes" placeholder="Sizes S,M,L">
+<input id="img" placeholder="Image URL">
+<button onclick="add()">ADD PRODUCT</button>
+
+<div id="products"></div>
+</div>
+
+<script>
+const PASS="GOAT123";
+let store=JSON.parse(localStorage.store||'{"products":[],"orders":0,"revenue":0}');
+
+function login(){
+ if(pass.value!==PASS)return;
+ login.style.display="none";dash.style.display="block";render();
+}
+function render(){
+ orders.innerText=store.orders;
+ revenue.innerText=store.revenue;
+ products.innerHTML="";
+ store.products.forEach((p,i)=>{
+  products.innerHTML+=`<div class="card">${p.name}
+  <button onclick="del(${i})">DELETE</button></div>`;
+ });
+}
+function add(){
+ store.products.push({name:name.value,price:price.value,sizes:sizes.value.split(","),img:img.value});
+ localStorage.store=JSON.stringify(store);render();
+}
+function del(i){
+ store.products.splice(i,1);
+ localStorage.store=JSON.stringify(store);render();
+}
+</script>
+</body>
+</html>
